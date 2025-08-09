@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 مكتبة الكتاب المقدس</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Cairo', sans-serif;
+        background: linear-gradient(135deg, #f0f4f8, #dce6f0);
+        color: #222;
+        text-align: center;
+    }
+
+    header {
+        padding: 15px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #fff;
+        background-color: #4a90e2;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    /* زر الرجوع في صفحة الأزرار */
+    #mainBackBtn {
+        margin: 15px auto;
+        padding: 10px 20px;
+        background: #ff4b5c;
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        transition: 0.3s;
+    }
+
+    #mainBackBtn:hover {
+        background: #e4374d;
+    }
+
+    /* الحاوية الرئيسية للأزرار */
+    #buttonsContainer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .btn {
+        background: #4a90e2;
+        border: none;
+        padding: 15px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 12px;
+        cursor: pointer;
+        color: white;
+        width: 80%;
+        max-width: 320px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .btn:hover {
+        background: #357abd;
+        transform: translateY(-3px);
+    }
+
+    #pdfViewer {
+        display: none;
+        width: 100%;
+        height: calc(100vh - 60px);
+        border: none;
+    }
+
+    #backBtn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        padding: 10px 20px;
+        font-size: 1rem;
+        background: #ff4b5c;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        color: white;
+        z-index: 1000;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    #backBtn:hover {
+        background: #e4374d;
+    }
+</style>
+</head>
+<body>
+
+<header id="pageTitle">📖 مكتبة الكتاب المقدس</header>
+
+<!-- زر الرجوع للصفحة الرئيسية -->
+<button id="mainBackBtn" onclick="window.location.href='index.html'">⬅ رجوع للرئيسية</button>
+
+<div id="buttonsContainer">
+    <button class="btn" onclick="openPDF('pdf/١- خلقتني انساناً.pdf', 'خلقتني انساناً')">خلقتني انساناً</button>
+    <button class="btn" onclick="openPDF('pdf/٢- البطاركة.pdf', 'البطاركه')">البطاركه</button>
+    <button class="btn" onclick="openPDF('pdf/٣- الخروج ورحلة البرية.pdf', 'الخروج ورحلة البرية')">الخروج ورحلة البرية</button>
+    <button class="btn" onclick="openPDF('pdf/٤- يشوع وعصر القضاة.pdf', 'يشوع وعصر القضاة')">يشوع وعصر القضاة</button>
+    <button class="btn" onclick="openPDF('pdf/٥- المملكة.pdf', 'المملكة')">المملكة</button>
+    <button class="btn" onclick="openPDF('pdf/٦- الأمم.pdf', 'الأمم')">الأمم</button>
+    <button class="btn" onclick="openPDF('pdf/٨- الاباء الرسل.pdf', 'الاباء الرسل')">الاباء الرسل</button>
+    <button class="btn" onclick="openPDF('pdf/مدخل عام ج1 و ج2 (1).pdf', 'مدخل عام ج1 و ج2 (1)')">مدخل عام ج1 و ج2 (1)</button>
+</div>
+
+<!-- زر الرجوع داخل عرض PDF -->
+<button id="backBtn" onclick="goBack()">⬅ رجوع</button>
+<iframe id="pdfViewer"></iframe>
+
+<script>
+    function openPDF(pdfPath, title) {
+        document.getElementById('buttonsContainer').style.display = 'none';
+        document.getElementById('mainBackBtn').style.display = 'none';
+        document.getElementById('pdfViewer').style.display = 'block';
+        document.getElementById('backBtn').style.display = 'inline-block';
+        document.getElementById('pageTitle').textContent = title;
+        document.getElementById('pdfViewer').src = pdfPath + "#toolbar=0&navpanes=0&scrollbar=0&view=FitH";
+    }
+
+    function goBack() {
+        document.getElementById('buttonsContainer').style.display = 'flex';
+        document.getElementById('mainBackBtn').style.display = 'inline-block';
+        document.getElementById('pdfViewer').style.display = 'none';
+        document.getElementById('backBtn').style.display = 'none';
+        document.getElementById('pageTitle').textContent = "📖 مكتبة الكتاب المقدس";
+        document.getElementById('pdfViewer').src = "";
+    }
+
+    // إخفاء زر الرجوع داخل الـ PDF في البداية
+    document.getElementById('backBtn').style.display = 'none';
+</script>
+
+</body>
+</html>

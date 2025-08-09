@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📄 دروع</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Cairo', sans-serif;
+        background: linear-gradient(135deg, #f0f4f8, #dce6f0);
+        color: #222;
+        text-align: center;
+    }
+
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 15px;
+        font-size: 1.4rem;
+        font-weight: bold;
+        color: #fff;
+        background-color: #4a90e2;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .btn-header {
+        background: #ff4b5c;
+        border: none;
+        border-radius: 30px;
+        padding: 8px 15px;
+        font-size: 1rem;
+        cursor: pointer;
+        color: white;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        transition: 0.3s;
+        margin-left: 5px;
+    }
+
+    .btn-header:hover {
+        background: #e4374d;
+    }
+
+    #buttonsContainer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .btn {
+        background: #4a90e2;
+        border: none;
+        padding: 15px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 12px;
+        cursor: pointer;
+        color: white;
+        width: 80%;
+        max-width: 320px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        text-align: center;
+    }
+
+    .btn:hover {
+        background: #357abd;
+        transform: translateY(-3px);
+    }
+
+    #pdfViewer {
+        display: none;
+        width: 100%;
+        height: calc(100vh - 60px);
+        border: none;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div id="headerButtons">
+        <button id="homeBtn" class="btn-header" onclick="location.href='محاضرات.html'">⬅ محاضرات</button>
+        <button id="backBtn" class="btn-header" onclick="goBack()">⬅ رجوع</button>
+    </div>
+    <span id="pageTitle">🏆 دروع</span>
+</header>
+
+<div id="buttonsContainer">
+    <button class="btn" onclick="openPDF('pdf/محتوى كشاف ومرشدات 2025.pdf', 'درع المطرانيه 🏆2025')">
+        درع المطرانيه 🏆2025
+    </button>
+</div>
+
+<iframe id="pdfViewer"></iframe>
+
+<script>
+    function openPDF(pdfPath, title) {
+        document.getElementById('buttonsContainer').style.display = 'none';
+        document.getElementById('pdfViewer').style.display = 'block';
+        document.getElementById('homeBtn').style.display = 'none'; // اخفي الرئيسية
+        document.getElementById('backBtn').style.display = 'inline-block'; // اظهر الرجوع
+        document.getElementById('pageTitle').textContent = title;
+        document.getElementById('pdfViewer').src = pdfPath + "#toolbar=0&navpanes=0&view=FitH";
+    }
+
+    function goBack() {
+        if (document.getElementById('pdfViewer').style.display === 'block') {
+            document.getElementById('buttonsContainer').style.display = 'flex';
+            document.getElementById('pdfViewer').style.display = 'none';
+            document.getElementById('homeBtn').style.display = 'inline-block'; // اظهر الرئيسية
+            document.getElementById('backBtn').style.display = 'none'; // اخفي الرجوع
+            document.getElementById('pageTitle').textContent = "🏆 دروع";
+            document.getElementById('pdfViewer').src = "";
+        }
+    }
+
+    // في البداية زر الرجوع بيكون مخفي
+    document.getElementById('backBtn').style.display = 'none';
+</script>
+
+</body>
+</html>

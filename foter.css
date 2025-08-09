@@ -1,0 +1,54 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  background-color: #00f7ff;
+}
+
+footer {
+  background-color: #222;
+  color: #fff;
+  padding: 15px 0;
+  text-align: center;
+  font-size: auto;
+  margin-top: auto; /* يخلي الفوتر في الأسفل */
+}
+
+.footer-links {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: white;
+  margin: 0 10px;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #f1f1f1;
+}
+
+.footer-credit {
+  font-size: 14px;
+  color: #f8f8f8;
+}
+
+.footer-credit a {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-credit a:hover {
+  text-decoration: underline;
+}
+
+.start {
+  border: none;
+  border-top: 2px solid black;
+  margin: 0;
+}
