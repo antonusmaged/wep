@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ✅ مهم للموبايل -->
   <title>معلومات الطالب</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
   <style>
@@ -10,10 +11,11 @@
       background: linear-gradient(to bottom right, #e3f2fd, #fff);
       color: #333;
       text-align: center;
-      padding: 30px;
+      padding: 20px;
+      margin: 0;
     }
 
- .back-button {
+    .back-button {
       display: inline-block;
       background-color: #1abc9c;
       color: white;
@@ -25,12 +27,12 @@
       text-decoration: none;
       transition: background-color 0.3s;
       margin-bottom: 30px;
+      max-width: 100%;
     }
 
     .back-button:hover {
       background-color: #148f77;
     }
-
 
     h2 {
       color: #0d47a1;
@@ -43,10 +45,12 @@
       font-size: 16px;
       border-radius: 6px;
       border: 1px solid #ccc;
+      box-sizing: border-box;
     }
 
     input {
-      width: 250px;
+      width: 100%;
+      max-width: 300px;
       text-align: center;
     }
 
@@ -56,6 +60,8 @@
       border: none;
       cursor: pointer;
       transition: background 0.3s ease;
+      width: 100%;
+      max-width: 300px;
     }
 
     button:hover {
@@ -69,9 +75,11 @@
       border-radius: 10px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       display: none;
+      width: 100%;
       max-width: 500px;
       margin-left: auto;
       margin-right: auto;
+      box-sizing: border-box;
     }
 
     .info h3 {
@@ -87,25 +95,16 @@
     .action {
       background-color: #43a047;
       margin: 5px;
+      width: 100%;
+      max-width: 300px;
     }
 
     .action:hover {
       background-color: #2e7d32;
     }
-
-    @media (max-width: 600px) {
-      input {
-        width: 90%;
-      }
-
-      .info {
-        padding: 20px;
-      }
-    }
   </style>
 </head>
 <body>
-     <!-- زر رجوع -->
   <a href="index.html" class="back-button">🔙 الرجوع للصفحة الرئيسية</a>
 
   <h2>🎓 أدخل الباسورد لمعرفة معلوماتك</h2>
@@ -121,16 +120,10 @@
   </div>
 
   <script>
-    // ✅ غيّر اسم الورقة لو مختلف عن Sheet1
-   const sheetApiUrl = "https://opensheet.elk.sh/1HBZq1DMZ1PdceyXLTNMIYqBCx1ccxjtHwyW6rTu4Peg/الورقة1";
-
-
-   
-
+    const sheetApiUrl = "https://opensheet.elk.sh/1HBZq1DMZ1PdceyXLTNMIYqBCx1ccxjtHwyW6rTu4Peg/الورقة1";
     let students = [];
     let currentStudent = null;
 
-    // تحميل البيانات من Google Sheet
     fetch(sheetApiUrl)
       .then(res => res.json())
       .then(data => {
@@ -144,7 +137,6 @@
         }));
       });
 
-    // التحقق من كلمة السر
     function checkPassword() {
       const enteredPass = document.getElementById("password").value.trim();
       currentStudent = students.find(s => s.password === enteredPass);
@@ -166,20 +158,17 @@
         document.getElementById("pointsInfo").textContent = msg;
         document.getElementById("infoBox").style.display = "block";
         document.getElementById("extraInfo").textContent = "";
-
       } else {
         alert("❌ كلمة المرور غير صحيحة أو غير موجودة في البيانات.");
       }
     }
 
-    // عرض السلوك
     function showBehavior() {
       if (currentStudent) {
         document.getElementById("extraInfo").textContent = `📋 سلوكك: ${currentStudent.behavior}`;
       }
     }
 
-    // عرض الحضور والغياب
     function showAttendance() {
       if (currentStudent) {
         document.getElementById("extraInfo").textContent =
